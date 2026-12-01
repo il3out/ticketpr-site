@@ -120,7 +120,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
         <input type="text" id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="msg" id="formErr" role="alert"></div>
         <button class="btn" id="send" type="submit">Request my spot</button>
-        <p class="hint">Spots are confirmed by the team. Come back to this page and enter your number to see if you are in.</p>
+        <p class="hint">Spots are confirmed by the team. Come back to this page to see if you are in; we will text you a code to confirm it is you.</p>
       </form>
       <p class="hint" style="margin-top:18px">Already signed up? <button class="link" id="goCheck" type="button">Check my status</button></p>
     </section>
@@ -128,10 +128,19 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     <!-- 2. Check -->
     <section id="vCheck" hidden>
       <h2>Check your status</h2>
-      <label for="cphone">Phone number you signed up with</label>
-      <input id="cphone" type="tel" inputmode="tel" maxlength="20" placeholder="Your mobile">
+      <div id="stepPhone">
+        <label for="cphone">Phone number you signed up with</label>
+        <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Your mobile">
+        <button class="btn" id="sendCode" type="button">Text me a code</button>
+        <p class="hint">We text a 6-digit code to confirm it is you. It is the only text we send.</p>
+      </div>
+      <div id="stepCode" hidden>
+        <label for="ccode">Code we texted to <span id="codeTo"></span></label>
+        <input id="ccode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="6-digit code">
+        <button class="btn" id="verifyBtn" type="button">See my status</button>
+        <p class="hint"><button class="link" id="resend" type="button">Send a new code</button> &middot; <button class="link" id="wrongNum" type="button">Wrong number</button></p>
+      </div>
       <div class="msg" id="checkErr" role="alert"></div>
-      <button class="btn" id="checkBtn" type="button">Check</button>
       <p class="hint"><button class="link" id="goForm" type="button">Back to sign up</button></p>
     </section>
 
@@ -175,27 +184,50 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
   function demoSave(o){try{localStorage.setItem(DEMO,JSON.stringify(o))}catch(e){}}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
+  function post(p){return fetch(C.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()})}
+  var DEMO_CODE="123456"; // preview mode only: no text is sent, the code is always this
+  function demoStatus(g){
+    var s=g.status;
+    if(location.search.indexOf("demo=")>-1){s=decodeURIComponent((location.search.split("demo=")[1]||"").split("&")[0])||s}
+    return {ok:true,found:true,status:s,firstName:g.name.split(" ")[0],plusOnes:g.plusOnes,token:"demo"};
+  }
+
   function submit(p){
     if(!C.apiUrl){ // preview mode: nothing leaves this browser
       return wait(500).then(function(){
         var d=demoLoad(),k=key(p.phone);
-        if(!d[k]) d[k]={name:p.name,plusOnes:p.plusOnes.length,status:"Pending"};
+        if(d[k]) return {ok:true,duplicate:true,firstName:p.name.split(" ")[0]};
+        d[k]={name:p.name,plusOnes:p.plusOnes.length,status:"Pending"};
         demoSave(d);
-        return {ok:true,status:d[k].status,firstName:d[k].name.split(" ")[0],plusOnes:d[k].plusOnes,duplicate:false};
+        return {ok:true,status:"Pending",firstName:p.name.split(" ")[0],plusOnes:p.plusOnes.length,duplicate:false,token:"demo"};
       });
     }
-    return fetch(C.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()});
+    p.action="signup";return post(p);
   }
-  function lookup(phone){
+  // Returning guest on a phone that already proved the number: asks with the saved token.
+  function lookup(phone,token){
     if(!C.apiUrl){
-      return wait(350).then(function(){
-        var d=demoLoad(),k=key(phone),g=d[k];
-        if(location.search.indexOf("demo=")>-1&&g){g.status=decodeURIComponent((location.search.split("demo=")[1]||"").split("&")[0])||g.status}
-        return g?{ok:true,found:true,status:g.status,firstName:g.name.split(" ")[0],plusOnes:g.plusOnes}:{ok:true,found:false};
+      return wait(350).then(function(){var g=demoLoad()[key(phone)];return g&&token==="demo"?demoStatus(g):{ok:true,found:false,needsCode:true}});
+    }
+    return fetch(C.apiUrl+"?action=status&phone="+encodeURIComponent(digits(phone))+"&token="+encodeURIComponent(token||"")).then(function(r){return r.json()});
+  }
+  function sendCode(phone){
+    if(!C.apiUrl){return wait(500).then(function(){return {ok:true,sent:true,demo:true}})}
+    return post({action:"send",phone:digits(phone)});
+  }
+  function verifyCode(phone,code){
+    if(!C.apiUrl){
+      return wait(500).then(function(){
+        var g=demoLoad()[key(phone)];
+        if(!g||String(code).replace(/\D/g,"")!==DEMO_CODE)return {ok:false,message:"That code did not work. Please check it and try again."};
+        return demoStatus(g);
       });
     }
-    return fetch(C.apiUrl+"?action=status&phone="+encodeURIComponent(digits(phone))).then(function(r){return r.json()});
+    return post({action:"verify",phone:digits(phone),code:digits(code)});
   }
+  var SESSION="ticket-rsvp-session";
+  function saveSession(phone,token){try{localStorage.setItem(SESSION,JSON.stringify({phone:digits(phone),token:token||""}))}catch(e){}}
+  function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION)||"null")}catch(e){return null}}
 
   // ---- plus-ones -----------------------------------------------------------
   // One name field per person added, each with its own remove button.
@@ -241,7 +273,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
       $("sMsg").innerHTML="<b>Update</b><p>We could not fit you in this time. Thank you for your interest, and we hope to see you at the next one.</p>";
     }else{
       $("hello").textContent="Thank you, "+first;
-      $("sMsg").innerHTML="<b>Where things stand</b><p>Your request is in"+(res.plusOnes>0?" (with "+res.plusOnes+" plus-one"+(res.plusOnes>1?"s":"")+")":"")+". The team confirms spots by hand. Come back to this page and enter your number to check.</p>";
+      $("sMsg").innerHTML="<b>Where things stand</b><p>Your request is in"+(res.plusOnes>0?" (with "+res.plusOnes+" plus-one"+(res.plusOnes>1?"s":"")+")":"")+". The team confirms spots by hand. Come back to this page to check; we will text you a code to confirm it is you.</p>";
     }
     show("vStatus");window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -261,32 +293,61 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     submit({name:name,phone:digits(phone),email:email,plusOnes:plus,website:$("site").value}).then(function(res){
       busy(btn,false,"Request my spot");
       if(!res||!res.ok){err("formErr",(res&&res.message)||"We could not save that just now. Nothing is wrong on your side. Please try again in a minute.");return}
-      try{localStorage.setItem("ticket-rsvp-phone",digits(phone))}catch(e){}
+      if(res.duplicate){ // already on the list: show nothing about their status until they verify
+        $("cphone").value=phone;resetCheck();show("vCheck");
+        err("checkErr","You are already on the list, "+name.split(" ")[0]+". Confirm your number to see your status.");
+        return;
+      }
+      saveSession(phone,res.token);
       render(res,name.split(" ")[0]);
     }).catch(function(){busy(btn,false,"Request my spot");err("formErr","We could not reach the server. Nothing is wrong on your side. Please check your connection and try again.")});
   });
 
-  function doCheck(phone,btn){
+  // ---- check your status: confirm the number with a texted code ----------------
+  var codePhone="";
+  function resetCheck(){$("stepPhone").hidden=false;$("stepCode").hidden=true;$("ccode").value="";err("checkErr","")}
+  function startSend(btn){
+    var phone=$("cphone").value;
     err("checkErr","");
-    if(digits(phone).length<7){err("checkErr","Please enter the number you signed up with.");return Promise.resolve()}
-    if(btn)busy(btn,true);
-    return lookup(phone).then(function(res){
-      if(btn)busy(btn,false,"Check");
-      if(!res||!res.ok){err("checkErr",(res&&res.message)||"We could not check just now. Please try again in a minute.");return}
-      if(!res.found){err("checkErr","We could not find that number. Check it is the one you signed up with, or sign up first.");return}
-      try{localStorage.setItem("ticket-rsvp-phone",digits(phone))}catch(e){}
-      render(res);
-    }).catch(function(){if(btn)busy(btn,false,"Check");err("checkErr","We could not reach the server. Please check your connection and try again.")});
+    if(digits(phone).length<7){err("checkErr","Please enter the number you signed up with.");return}
+    busy(btn,true);
+    sendCode(phone).then(function(res){
+      busy(btn,false,btn.id==="sendCode"?"Text me a code":"Send a new code");
+      if(!res||!res.ok){err("checkErr",(res&&res.message)||"We could not send a code just now. Please try again in a minute.");return}
+      codePhone=phone;$("codeTo").textContent=phone;
+      $("stepPhone").hidden=true;$("stepCode").hidden=false;$("ccode").focus();
+      if(res.demo)err("checkErr","Preview mode: no text was sent. Use code "+DEMO_CODE+".");
+    }).catch(function(){busy(btn,false,btn.id==="sendCode"?"Text me a code":"Send a new code");err("checkErr","We could not reach the server. Please check your connection and try again.")});
   }
-  $("checkBtn").onclick=function(){doCheck($("cphone").value,$("checkBtn"))};
-  $("cphone").addEventListener("keydown",function(e){if(e.key==="Enter")doCheck($("cphone").value,$("checkBtn"))});
-  $("goCheck").onclick=function(){show("vCheck");$("cphone").focus()};
+  function doVerify(){
+    var code=$("ccode").value;err("checkErr","");
+    if(digits(code).length<4){err("checkErr","Please enter the code from your text.");return}
+    var btn=$("verifyBtn");busy(btn,true);
+    verifyCode(codePhone,code).then(function(res){
+      busy(btn,false,"See my status");
+      if(!res||!res.ok||!res.found){err("checkErr",(res&&res.message)||"That code did not work. Please check it and try again.");return}
+      saveSession(codePhone,res.token);
+      render(res);
+    }).catch(function(){busy(btn,false,"See my status");err("checkErr","We could not reach the server. Please check your connection and try again.")});
+  }
+  $("sendCode").onclick=function(){startSend($("sendCode"))};
+  $("resend").onclick=function(){startSend($("resend"))};
+  $("verifyBtn").onclick=doVerify;
+  $("cphone").addEventListener("keydown",function(e){if(e.key==="Enter")startSend($("sendCode"))});
+  $("ccode").addEventListener("keydown",function(e){if(e.key==="Enter")doVerify()});
+  $("wrongNum").onclick=function(){resetCheck();$("cphone").focus()};
+  $("goCheck").onclick=function(){resetCheck();show("vCheck");$("cphone").focus()};
   $("goForm").onclick=function(){show("vForm")};
-  $("again").onclick=function(){$("cphone").value="";err("checkErr","");show("vCheck");$("cphone").focus()};
+  $("again").onclick=function(){try{localStorage.removeItem(SESSION)}catch(e){}$("cphone").value="";resetCheck();show("vCheck");$("cphone").focus()};
 
-  // A returning guest on the same phone goes straight to their status.
-  var saved="";try{saved=localStorage.getItem("ticket-rsvp-phone")||""}catch(e){}
-  if(saved){doCheck(saved,null)}
+  // A returning guest on a phone that already proved the number goes straight to their status.
+  var sess=loadSession();
+  if(sess&&sess.phone&&sess.token){
+    lookup(sess.phone,sess.token).then(function(res){
+      if(res&&res.ok&&res.found){render(res)}
+      else{$("cphone").value=sess.phone;resetCheck();show("vCheck")}
+    }).catch(function(){});
+  }
   drawPlus();
 })();
 </script>
