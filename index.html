@@ -15,6 +15,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#161212">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preload" href="assets/fonts/rengo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rengo-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/title-flat.jpg" as="image">
 <link rel="icon" href="assets/ig-logo.png">
 <style>
 :root{--card:#dccabc;--ink:#3b0709;--soft:#c9b5a5;--pink:#d4a1bb;--page:#161212;--cream:#efe3d6;--font:"Rengo","Helvetica Neue",Arial,sans-serif;--script:"Sunset","Snell Roundhand",cursive}
@@ -24,13 +29,13 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--page);min-height:100vh;overflow-x:hidden}
-.hero{position:relative;height:190px;background:#222 url(assets/cups2.jpg) center/cover;filter:grayscale(1) contrast(1.05)}
+.hero{position:relative;height:190px;background:#222 url(assets/cups-gray.jpg) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(22,18,18,.82))}
 main{position:relative;max-width:560px;margin:-92px auto 0;padding:0 16px 34px}
 .paper{position:relative;padding:44px 28px 30px}
-.paper::before{content:"";position:absolute;inset:0;background:var(--card);filter:url(#wavy);box-shadow:0 22px 50px rgba(0,0,0,.45);z-index:0}
+.paper::before{content:"";position:absolute;inset:0;background:var(--card);clip-path:var(--edge,none);z-index:0}
 .paper>*{position:relative;z-index:1}
-.paper img.blend{display:block;mix-blend-mode:darken;width:100%;height:auto}
+.paper img.blend{display:block;width:100%;height:auto}
 .title{width:94%!important;margin:0 auto 34px}
 .sketch{width:96%!important;margin:0 auto;transform:rotate(-1deg)}
 .meta{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin:40px 0 4px;font-weight:700;text-transform:uppercase;line-height:1.05;letter-spacing:.2px}
@@ -90,7 +95,7 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
 .curated img{height:52px;width:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 [hidden]{display:none!important}
 .fadein{animation:fi .35s ease-out}
-@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+@keyframes fi{from{opacity:0}}
 /* iPhone: no zoom on focus (16px+ inputs), native look off, 44px touch targets, notch and home-bar safe areas */
 input{-webkit-appearance:none;appearance:none;font-size:max(16px,1rem);min-height:50px}
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -111,9 +116,9 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
 @media (max-width:360px){.paper{padding:30px 18px 24px}.meta .c{font-size:10.5px}}
 /* Type: Rengo for everything you read; Sunset Script only for the greetings (See you there, Thank you). */
 body,input,button{font-family:var(--font)}
-.hello,.curated{font-family:var(--script);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0}
-.hello{font-size:clamp(40px,12vw,58px);line-height:1;margin:10px 0 14px}
-.curated{font-size:22px}
+.curated{font-family:var(--script);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;font-size:22px}
+.curated a{display:inline-flex;padding:6px;margin:-6px}
+.hello{font-family:var(--font);font-weight:800;text-transform:none;font-style:normal;letter-spacing:-.3px;font-size:clamp(26px,8vw,36px);line-height:1.1;margin:12px 0 14px}
 /* Buttons: one height, one size; helper text a steady reading size. */
 .btn,.btn.alt{min-height:54px;height:54px;padding:0 16px;font-size:17px;font-weight:800;letter-spacing:1px;line-height:1;display:flex;align-items:center;justify-content:center;margin-top:14px}
 .btn.alt.add{margin-top:14px}
@@ -133,12 +138,11 @@ label{font-size:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wavy" x="-5%" y="-3%" width="110%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="hero" role="img" aria-label=""></div>
 <main>
   <div class="paper" id="card">
-    <img class="blend title" src="assets/real-title.jpg" alt="REAL brw LOVE">
-    <img class="blend sketch" src="assets/sketch.jpg" alt="" aria-hidden="true">
+    <img class="blend title" width="760" height="134" src="assets/title-flat.jpg" alt="REAL brw LOVE">
+    <img class="blend sketch" width="760" height="658" src="assets/sketch-flat.jpg" alt="" aria-hidden="true">
     <div class="meta">
       <div><span class="k">Date</span><b id="fDate"></b></div>
       <div><span class="k">Time</span><b id="fTime"></b></div>
@@ -199,7 +203,7 @@ label{font-size:12px}
       <p class="hint" style="margin-top:18px"><button class="link" id="again" type="button">Check another number</button></p>
     </section>
   </div>
-  <div class="curated">Curated by <img src="assets/ig-logo.png" alt="Ticket PR Agency"></div>
+  <div class="curated">Curated by <a href="https://www.instagram.com/ticketpr/" target="_blank" rel="noopener noreferrer" aria-label="Ticket PR Agency on Instagram"><img src="assets/ig-logo.png" width="75" height="52" alt="Ticket PR Agency"></a></div>
 </main>
 
 <script src="config.js"></script>
@@ -303,7 +307,7 @@ label{font-size:12px}
     var s=(res.status||"Pending").toLowerCase();
     var first=res.firstName||who||"";
     $("badge").className="badge "+s;
-    $("badge").textContent=s==="accepted"?"You're on the list":s==="declined"?"Not this time":"Waiting on the crew";
+    $("badge").textContent=s==="accepted"?"You're on the list":s==="declined"?"Not this time":"Waiting for Ticket team approval";
     var n=res.plusOnes||0;
     var names=(res.plusNames||[]).filter(Boolean);
     $("accepted").hidden=true;
@@ -326,7 +330,7 @@ label{font-size:12px}
       $("sMsg").innerHTML="<b>Update</b><p>We could not fit you in this time. Thank you for asking. We hope to see you at the next one.</p>";
     }else{
       $("hello").textContent="You're in the queue, "+first;
-      $("sMsg").innerHTML="<b>What happens next</b><p>"+(n>0?"We have you"+(names.length?" and "+esc(names.join(", ")):" and "+n+" more")+". ":"")+"The team confirms spots by hand. Come back to this page and tap Check my status. Once you are in, your ticket shows here.</p>";
+      $("sMsg").innerHTML="<b>What happens next</b><p>"+(n>0?"We have you"+(names.length?" and "+esc(names.join(", ")):" and "+n+" more")+". ":"")+"The Ticket team approves every spot by hand. Come back to this page and tap Check my status. Once you are approved, your ticket shows here.</p>";
     }
     show("vStatus");window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -400,17 +404,28 @@ label{font-size:12px}
     if(dm==="check"){show("vCheck")}
     else if(dm==="code"){$("cphone").value="99 123 456";codePhone="99123456";$("codeTo").textContent="99 123 456";$("stepPhone").hidden=true;$("stepCode").hidden=false;show("vCheck")}
     else if(dm!=="signup"){render({ok:true,found:true,status:dm,firstName:"Sara",name:"Sara Al-Rashid",plusOnes:2,plusNames:["Noor K","Dana M"],code:dm==="Accepted"?"4821":""},"Sara");window.scrollTo(0,0)}
-    drawPlus();return;
-  }
+    }
   // A returning guest on a phone that already proved the number goes straight to their status.
   var sess=loadSession();
-  if(sess&&sess.phone&&sess.token){
+  if(!dm&&sess&&sess.phone&&sess.token){
     lookup(sess.phone,sess.token).then(function(res){
       if(res&&res.ok&&res.found){render(res)}
       else{$("cphone").value=sess.phone;resetCheck();show("vCheck")}
     }).catch(function(){});
   }
   drawPlus();
+
+  // Torn paper edge: one fixed polygon, made once (a cheap clip, no filter to redraw while scrolling).
+  (function(){
+    var pts=[],n=26,m=44,w=function(t,k){return 3.2+2.6*Math.sin(t*k)+1.8*Math.sin(t*k*2.7+1.3)};
+    for(var i=0;i<=n;i++)pts.push((i*100/n).toFixed(2)+"% "+w(i,1.9).toFixed(1)+"px");
+    for(var j=1;j<m;j++)pts.push("calc(100% - "+w(j,2.3).toFixed(1)+"px) "+(j*100/m).toFixed(2)+"%");
+    for(var a=n;a>=0;a--)pts.push((a*100/n).toFixed(2)+"% calc(100% - "+w(a,1.7).toFixed(1)+"px)");
+    for(var b=m-1;b>0;b--)pts.push(w(b,2.9).toFixed(1)+"px "+(b*100/m).toFixed(2)+"%");
+    $("card").style.setProperty("--edge","polygon("+pts.join(",")+")");
+  })();
+  // Wake the guest list script while the guest reads the page, so their first tap is faster.
+  if(C.apiUrl){setTimeout(function(){try{fetch(C.apiUrl,{mode:"no-cors"}).catch(function(){})}catch(e){}},1200)}
 })();
 </script>
 </body></html>
