@@ -384,6 +384,15 @@ label{font-size:12px}
   $("goForm").onclick=function(){show("vForm")};
   $("again").onclick=function(){try{localStorage.removeItem(SESSION)}catch(e){}$("cphone").value="";resetCheck();show("vCheck");$("cphone").focus()};
 
+  // Previews only: ?demo=signup|check|code|Pending|Accepted|Declined shows that screen with a sample guest.
+  var dm=(location.search.match(/[?&]demo=([^&]*)/)||[])[1];
+  if(dm){
+    dm=decodeURIComponent(dm);
+    if(dm==="check"){show("vCheck")}
+    else if(dm==="code"){$("cphone").value="99 123 456";codePhone="99123456";$("codeTo").textContent="99 123 456";$("stepPhone").hidden=true;$("stepCode").hidden=false;show("vCheck")}
+    else if(dm!=="signup"){render({ok:true,found:true,status:dm,firstName:"Sara",name:"Sara Al-Rashid",plusOnes:2,plusNames:["Noor K","Dana M"],code:dm==="Accepted"?"4821":""},"Sara");window.scrollTo(0,0)}
+    drawPlus();return;
+  }
   // A returning guest on a phone that already proved the number goes straight to their status.
   var sess=loadSession();
   if(sess&&sess.phone&&sess.token){
