@@ -107,6 +107,11 @@ body,input,button{font-family:var(--font)}
 .hello,.curated{font-family:var(--script);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0}
 .hello{font-size:clamp(40px,12vw,58px);line-height:1;margin:10px 0 14px}
 .curated{font-size:22px}
+/* Date, time and place: three equal columns, same size, same baseline. */
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start;text-align:center;margin:34px 0 4px}
+.meta>div{min-width:0}
+.meta .k{display:block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;opacity:.75;margin-bottom:6px}
+.meta b{display:block;font-size:clamp(15px,4.5vw,22px);line-height:1.12;font-weight:800;text-transform:uppercase;white-space:pre;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body>
@@ -117,9 +122,9 @@ body,input,button{font-family:var(--font)}
     <img class="blend title" src="assets/real-title.jpg" alt="REAL brw LOVE">
     <img class="blend sketch" src="assets/sketch.jpg" alt="" aria-hidden="true">
     <div class="meta">
-      <div class="l" id="fTime"></div>
-      <div class="c">Address<br><span id="fVenue"></span></div>
-      <div class="r" id="fDate"></div>
+      <div><span class="k">Date</span><b id="fDate"></b></div>
+      <div><span class="k">Time</span><b id="fTime"></b></div>
+      <div><span class="k">Where</span><b id="fVenue"></b></div>
     </div>
     <div class="rule"></div>
 
@@ -189,9 +194,12 @@ body,input,button{font-family:var(--font)}
   var $ = function(id){return document.getElementById(id)};
   var plusCount = 0;
 
-  $("fDate").textContent = (C.dateLine || "").replace(", ", ",\n");
-  $("fTime").textContent = (C.timeLine || "").replace(" - ", " -\n");
-  $("fVenue").textContent = C.venue || "";
+  // Three short, equal pieces, each on two lines: Sat / Dec 12, 7 - 11 / PM, Jon / Gulf Road.
+  var fd=(C.fullDate||"").split(" "), dl=(C.dateLine||"").replace(/,?\s*\d{4}$/,"");
+  $("fDate").textContent = (fd[0]?fd[0].slice(0,3)+"\n":"") + dl;
+  var tm=(C.timeLine||"").replace(/:00/g,"").replace(/\b0(\d)/g,"$1").match(/^(\S+)\s*-\s*(\S+)\s*(\S*)$/);
+  $("fTime").textContent = tm ? tm[1]+" - "+tm[2]+"\n"+tm[3] : (C.timeLine||"");
+  $("fVenue").textContent = (C.venue||"").replace(/,\s*/,"\n");
 
   function show(id){["vForm","vCheck","vStatus"].forEach(function(v){var e=$(v);e.hidden=(v!==id);if(v===id){e.classList.remove("fadein");void e.offsetWidth;e.classList.add("fadein")}})}
   function err(id, text){var e=$(id);e.textContent=text||"";e.classList.toggle("on",!!text)}
