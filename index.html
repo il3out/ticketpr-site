@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>REALbrwLOVE | RSVP</title>
 <meta name="description" content="RSVP for REALbrwLOVE, Dec 12, Jon, Gulf Road. Curated by Ticket.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#161212">
-<link rel="icon" href="assets/ig-logo.jpg">
+<link rel="icon" href="assets/ig-logo.png">
 <style>
 :root{--card:#dccabc;--ink:#3b0709;--soft:#c9b5a5;--pink:#d4a1bb;--page:#161212;--cream:#efe3d6;--font:"Helvetica Neue",Helvetica,"Arial Nova",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -32,7 +32,9 @@ label{display:block;margin:14px 0 5px;font-size:11.5px;letter-spacing:1.3px;text
 input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.55);color:var(--ink);outline:0;transition:background .15s,box-shadow .15s}
 input::placeholder{color:rgba(59,7,9,.5)}
 input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
-.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:22px}
+.row label{margin:0}
+.row small{display:block;margin-top:3px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8}
 .step{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.55)}
 .step button{width:46px;height:46px;border:0;background:transparent;font:inherit;font-size:24px;font-weight:800;color:var(--ink);cursor:pointer}
 .step button:active{background:rgba(59,7,9,.12)}
@@ -62,10 +64,28 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
 .invite img{display:block;width:100%;height:auto}
 .soon{padding:44px 20px;text-align:center;background:var(--soft);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.15;letter-spacing:.5px}
 .curated{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0 0;color:var(--cream);font-style:italic;font-weight:700;letter-spacing:.5px;font-size:14px;text-transform:uppercase}
-.curated img{height:58px;width:58px;border-radius:50%;box-shadow:0 0 0 2px rgba(239,227,214,.35)}
+.curated img{height:52px;width:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 [hidden]{display:none!important}
 .fadein{animation:fi .35s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(10px)}}
+/* iPhone: no zoom on focus (16px+ inputs), native look off, 44px touch targets, notch and home-bar safe areas */
+input{-webkit-appearance:none;appearance:none;font-size:max(16px,1rem);min-height:50px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{min-height:54px}
+.step button{width:50px;height:48px}
+.link{padding:8px 2px;min-height:40px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.hero{height:calc(160px + env(safe-area-inset-top))}
+@media (max-width:430px){
+  .hero{height:calc(150px + env(safe-area-inset-top))}
+  main{margin-top:-70px}
+  .paper{padding:34px 22px 26px}
+  .title{margin-bottom:26px}
+  .meta{margin-top:30px}
+  h2{font-size:28px}
+}
+@media (max-width:360px){.paper{padding:30px 18px 24px}.meta .c{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body>
@@ -93,7 +113,7 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
         <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label>
         <input id="email" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com">
         <div class="row">
-          <div><label style="margin-top:14px">Plus-ones</label></div>
+          <div><label>Plus-ones</label><small>Up to 3</small></div>
           <div class="step"><button type="button" id="minus" aria-label="Fewer plus-ones">&minus;</button><output id="count">0</output><button type="button" id="plusBtn" aria-label="More plus-ones">+</button></div>
         </div>
         <div class="plus" id="plusWrap"></div>
@@ -128,7 +148,7 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
       <p class="hint" style="margin-top:18px"><button class="link" id="again" type="button">Check another number</button></p>
     </section>
   </div>
-  <div class="curated">Curated by <img src="assets/ig-logo.jpg" alt="Ticket PR Agency"></div>
+  <div class="curated">Curated by <img src="assets/ig-logo.png" alt="Ticket PR Agency"></div>
 </main>
 
 <script src="config.js"></script>
