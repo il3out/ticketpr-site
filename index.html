@@ -65,9 +65,17 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
 .panel b{display:block;font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:800;margin-bottom:4px}
 .panel p{margin:0;font-size:17px;line-height:1.3}
 .panel a{color:var(--ink);font-weight:800}
-.invite{margin-top:16px;overflow:hidden;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(-1deg)}
-.invite img{display:block;width:100%;height:auto}
-.soon{padding:44px 20px;text-align:center;background:var(--soft);font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.15;letter-spacing:.5px}
+.tix{margin-top:18px;position:relative;background:#ec6c74;color:#3b0709;border:3px solid #e06068;border-radius:16px;padding:18px 18px 16px;text-align:center;box-shadow:0 12px 26px rgba(0,0,0,.32);transform:rotate(-1deg);
+  -webkit-mask:radial-gradient(circle 11px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.tix .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11.5px;letter-spacing:2px;text-transform:uppercase}
+.tix .adm{font-weight:900;font-size:clamp(34px,11vw,48px);line-height:1;letter-spacing:1px;text-transform:uppercase;margin:12px 0 2px}
+.tix .nm{font-weight:800;font-size:clamp(20px,6vw,26px);line-height:1.1;text-transform:uppercase;word-break:break-word}
+.tix .crew{font-size:13.5px;margin-top:4px;font-weight:600;opacity:.85}
+.tix .perf{border-top:3px dashed #3b0709;opacity:.55;margin:18px -6px 14px}
+.tix .lab{font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.tix .code{font-weight:900;font-size:clamp(44px,15vw,64px);letter-spacing:.14em;line-height:1.05;margin:4px 0 0 .14em;font-variant-numeric:tabular-nums}
+.tix .sub{font-size:13px;font-weight:700;margin-top:10px;line-height:1.3}
+.tix .ev{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-top:12px}
 .curated{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0 0;color:var(--cream);font-style:italic;font-weight:700;letter-spacing:.5px;font-size:14px;text-transform:uppercase}
 .curated img{height:52px;width:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 [hidden]{display:none!important}
@@ -122,25 +130,26 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
         <input type="text" id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="msg" id="formErr" role="alert"></div>
         <button class="btn" id="send" type="submit">Request my spot</button>
-        <p class="hint">Spots are confirmed by the team. Come back to this page to see if you are in; we will text you a code to confirm it is you.</p>
+        <p class="hint">The team confirms every spot by hand. Come back to this page later to see if you are in.</p>
       </form>
       <p class="hint" style="margin-top:18px">Already signed up? <button class="link" id="goCheck" type="button">Check my status</button></p>
     </section>
 
     <!-- 2. Check -->
     <section id="vCheck" hidden>
-      <h2>Check your status</h2>
+      <h2>Did you get in?</h2>
       <div id="stepPhone">
-        <label for="cphone">Phone number you signed up with</label>
+        <label for="cphone">The number you signed up with</label>
         <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Your mobile">
-        <button class="btn" id="sendCode" type="button">Send me a code</button>
-        <p class="hint">We text a 6-digit code to confirm it is you. It is the only message we send.</p>
+        <button class="btn" id="sendCode" type="button">Text me a code</button>
+        <p class="hint">We text you a 6-digit code so only you can see your spot.</p>
       </div>
       <div id="stepCode" hidden>
-        <label for="ccode">Code we sent to <span id="codeTo"></span> <span id="codeVia"></span></label>
-        <input id="ccode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="6-digit code">
-        <button class="btn" id="verifyBtn" type="button">See my status</button>
-        <p class="hint"><button class="link" id="resend" type="button">Send a new code</button> &middot; <button class="link" id="wrongNum" type="button">Wrong number</button></p>
+        <p class="hint" style="margin-top:0;font-size:16px">We texted a 6-digit code to <b id="codeTo"></b>. Type it below.</p>
+        <label for="ccode">6-digit code</label>
+        <input id="ccode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="000000">
+        <button class="btn" id="verifyBtn" type="button">Show my spot</button>
+        <p class="hint">No text yet? <button class="link" id="resend" type="button">Send it again</button> &middot; <button class="link" id="wrongNum" type="button">Wrong number</button></p>
       </div>
       <div class="msg" id="checkErr" role="alert"></div>
       <p class="hint"><button class="link" id="goForm" type="button">Back to sign up</button></p>
@@ -152,9 +161,9 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
       <p class="hello" id="hello"></p>
       <div id="sMsg" class="panel"></div>
       <div id="accepted" hidden>
+        <div class="tix" id="tix"></div>
         <div class="panel"><b>Where</b><p id="aWhere"></p></div>
         <div class="panel" id="notesP" hidden><b>Good to know</b><p id="aNotes"></p></div>
-        <div class="invite" id="inviteBox"></div>
       </div>
       <p class="hint" style="margin-top:18px"><button class="link" id="again" type="button">Check another number</button></p>
     </section>
@@ -168,6 +177,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
   // Do not let another site frame this page (clickjacking); local preview is left alone.
   try{if(window.top!==window.self&&/ticketpr\.co$/.test(location.hostname)){document.documentElement.style.display="none";window.top.location=window.self.location}}catch(e){}
   var C = window.TICKET_CONFIG || {};
+  if(/[?&]demo=/.test(location.search))C.apiUrl=""; // ?demo= runs the page on its own, with no server, for previews
   var $ = function(id){return document.getElementById(id)};
   var plusCount = 0;
 
@@ -193,7 +203,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
   function demoStatus(g){
     var s=g.status;
     if(location.search.indexOf("demo=")>-1){s=decodeURIComponent((location.search.split("demo=")[1]||"").split("&")[0])||s}
-    return {ok:true,found:true,status:s,firstName:g.name.split(" ")[0],plusOnes:g.plusOnes,token:"demo"};
+    return {ok:true,found:true,status:s,firstName:g.name.split(" ")[0],name:g.name,plusOnes:g.plusOnes,plusNames:g.plusNames||[],code:s==="Accepted"?"4821":"",token:"demo"};
   }
 
   function submit(p){
@@ -201,7 +211,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
       return wait(500).then(function(){
         var d=demoLoad(),k=key(p.phone);
         if(d[k]) return {ok:true,duplicate:true,firstName:p.name.split(" ")[0]};
-        d[k]={name:p.name,plusOnes:p.plusOnes.length,status:"Pending"};
+        d[k]={name:p.name,plusOnes:p.plusOnes.length,plusNames:p.plusOnes,status:"Pending"};
         demoSave(d);
         return {ok:true,status:"Pending",firstName:p.name.split(" ")[0],plusOnes:p.plusOnes.length,duplicate:false,token:"demo"};
       });
@@ -258,26 +268,30 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     var s=(res.status||"Pending").toLowerCase();
     var first=res.firstName||who||"";
     $("badge").className="badge "+s;
-    $("badge").textContent=s==="accepted"?"You're in":s==="declined"?"Not this time":"Pending";
-    var extra=res.plusOnes>0?" and "+res.plusOnes+" plus-one"+(res.plusOnes>1?"s":""):"";
+    $("badge").textContent=s==="accepted"?"You're on the list":s==="declined"?"Not this time":"Waiting on the crew";
+    var n=res.plusOnes||0;
+    var names=(res.plusNames||[]).filter(Boolean);
     $("accepted").hidden=true;
     if(s==="accepted"){
       $("hello").textContent="See you there, "+first;
-      $("sMsg").innerHTML="<b>Your spot</b><p>"+esc(first)+esc(extra)+" confirmed for "+esc(C.fullDate||C.dateLine||"")+", "+esc(C.timeLine||"")+".</p>";
+      $("sMsg").innerHTML="<b>Your spot</b><p>"+esc(C.fullDate||C.dateLine||"")+", "+esc(C.timeLine||"")+". Show your ticket at the door.</p>";
+      var who=res.name||first;
+      $("tix").innerHTML='<div class="top"><span>Ticket</span><span>'+esc(C.dateLine||"")+'</span></div>'
+        +'<div class="adm">Admit '+(n+1)+'</div>'
+        +'<div class="nm">'+esc(who)+'</div>'
+        +(names.length?'<div class="crew">+ '+esc(names.join(", "))+'</div>':"")
+        +'<div class="perf"></div>'
+        +(res.code?'<div class="lab">Your entry code</div><div class="code">'+esc(res.code)+'</div><div class="sub">Show this code at the door. Or just say your name.</div>':'<div class="sub">Just say your name at the door.</div>')
+        +'<div class="ev">REALbrwLOVE &middot; '+esc(C.venue||"")+'</div>';
       $("aWhere").innerHTML=esc(C.venue||"")+(C.mapUrl?'<br><a href="'+esc(C.mapUrl)+'" target="_blank" rel="noopener">Open in Maps</a>':"");
       if(C.notes){$("aNotes").textContent=C.notes;$("notesP").hidden=false}else{$("notesP").hidden=true}
-      var box=$("inviteBox");box.innerHTML="";
-      var img=new Image();img.alt="Your invite";
-      img.onload=function(){box.appendChild(img)};
-      img.onerror=function(){box.innerHTML='<div class="soon">Your invite<br>is on its way</div>'};
-      img.src=C.inviteImage||"invite.jpg";
       $("accepted").hidden=false;
     }else if(s==="declined"){
       $("hello").textContent="Thank you, "+first;
-      $("sMsg").innerHTML="<b>Update</b><p>We could not fit you in this time. Thank you for your interest, and we hope to see you at the next one.</p>";
+      $("sMsg").innerHTML="<b>Update</b><p>We could not fit you in this time. Thank you for asking. We hope to see you at the next one.</p>";
     }else{
-      $("hello").textContent="Thank you, "+first;
-      $("sMsg").innerHTML="<b>Where things stand</b><p>Your request is in"+(res.plusOnes>0?" (with "+res.plusOnes+" plus-one"+(res.plusOnes>1?"s":"")+")":"")+". The team confirms spots by hand. Come back to this page to check; we will text you a code to confirm it is you.</p>";
+      $("hello").textContent="You're in the queue, "+first;
+      $("sMsg").innerHTML="<b>What happens next</b><p>"+(n>0?"We have you"+(names.length?" and "+esc(names.join(", ")):" and "+n+" more")+". ":"")+"The team confirms spots by hand. Come back to this page and tap Check my status. Once you are in, your ticket shows here.</p>";
     }
     show("vStatus");window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -299,7 +313,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
       if(!res||!res.ok){err("formErr",(res&&res.message)||"We could not save that just now. Nothing is wrong on your side. Please try again in a minute.");return}
       if(res.duplicate){ // already on the list: show nothing about their status until they verify
         $("cphone").value=phone;resetCheck();show("vCheck");
-        err("checkErr","You are already on the list, "+name.split(" ")[0]+". Confirm your number to see your status.");
+        err("checkErr","You are already on the list, "+name.split(" ")[0]+". Text yourself a code to see your spot.");
         return;
       }
       saveSession(phone,res.token);
@@ -313,26 +327,26 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
   function startSend(btn){
     var phone=$("cphone").value;
     err("checkErr","");
-    if(digits(phone).length<7){err("checkErr","Please enter the number you signed up with.");return}
+    if(digits(phone).length<7){err("checkErr","Add the number you signed up with.");return}
     busy(btn,true);
     sendCode(phone).then(function(res){
-      busy(btn,false,btn.id==="sendCode"?"Send me a code":"Send a new code");
+      busy(btn,false,btn.id==="sendCode"?"Text me a code":"Send it again");
       if(!res||!res.ok){err("checkErr",(res&&res.message)||"We could not send a code just now. Please try again in a minute.");return}
-      codePhone=phone;$("codeTo").textContent=phone;$("codeVia").textContent=res.via==="sms"?"(by text message)":res.via==="whatsapp"?"(on WhatsApp)":"";
+      codePhone=phone;$("codeTo").textContent=phone;
       $("stepPhone").hidden=true;$("stepCode").hidden=false;$("ccode").focus();
       if(res.demo)err("checkErr","Preview mode: no text was sent. Use code "+DEMO_CODE+".");
-    }).catch(function(){busy(btn,false,btn.id==="sendCode"?"Send me a code":"Send a new code");err("checkErr","We could not reach the server. Please check your connection and try again.")});
+    }).catch(function(){busy(btn,false,btn.id==="sendCode"?"Text me a code":"Send it again");err("checkErr","We could not reach the server. Please check your connection and try again.")});
   }
   function doVerify(){
     var code=$("ccode").value;err("checkErr","");
-    if(digits(code).length<4){err("checkErr","Please enter the code from your text.");return}
+    if(digits(code).length<4){err("checkErr","Type the 6-digit code from your text.");return}
     var btn=$("verifyBtn");busy(btn,true);
     verifyCode(codePhone,code).then(function(res){
-      busy(btn,false,"See my status");
+      busy(btn,false,"Show my spot");
       if(!res||!res.ok||!res.found){err("checkErr",(res&&res.message)||"That code did not work. Please check it and try again.");return}
       saveSession(codePhone,res.token);
       render(res);
-    }).catch(function(){busy(btn,false,"See my status");err("checkErr","We could not reach the server. Please check your connection and try again.")});
+    }).catch(function(){busy(btn,false,"Show my spot");err("checkErr","We could not reach the server. Please check your connection and try again.")});
   }
   $("sendCode").onclick=function(){startSend($("sendCode"))};
   $("resend").onclick=function(){startSend($("resend"))};
