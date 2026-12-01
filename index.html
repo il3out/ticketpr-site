@@ -5,6 +5,13 @@
 <title>REALbrwLOVE | RSVP</title>
 <meta name="description" content="RSVP for REALbrwLOVE, Dec 12, Jon, Gulf Road. Curated by Ticket.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="REALbrwLOVE | RSVP">
+<meta property="og:description" content="Saturday 12 December, 7 to 11 PM at Jon, Gulf Road. Curated by Ticket. Tap to RSVP and add your crw.">
+<meta property="og:url" content="https://ticketpr.co/">
+<meta property="og:image" content="https://ticketpr.co/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/ig-logo.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#161212">
@@ -117,6 +124,7 @@ label{font-size:12px}
 .panel p{font-size:17px;line-height:1.4}
 .tix .sub{font-family:var(--font);font-size:14px;font-weight:700;line-height:1.3}
 .tix .crew{font-family:var(--font);font-size:14px;font-weight:700}
+.tix .nm,.tix .crew{unicode-bidi:plaintext}
 /* Date, time and place: three equal columns, same size, same baseline. */
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start;text-align:center;margin:34px 0 4px}
 .meta>div{min-width:0}
@@ -215,7 +223,8 @@ label{font-size:12px}
   function err(id, text){var e=$(id);e.textContent=text||"";e.classList.toggle("on",!!text)}
 
   // Phone: keep digits; the sheet matches on the last 8, so +965 and 00965 both work.
-  function digits(s){return String(s||"").replace(/\D/g,"")}
+  // Arabic-Indic digits (typed on an Arabic keyboard) count as ordinary digits.
+  function digits(s){return String(s||"").replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/\D/g,"")}
   function key(s){return digits(s).slice(-8)}
 
   // ---- storage and the network -------------------------------------------
