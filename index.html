@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited | Ticket PR</title>
+<meta name="description" content="RSVP for the Ticket PR evening at Jon.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d8a70">
+<style>
+@font-face{font-family:"Ath";src:url("assets/athletics-medium.otf");font-weight:500;font-display:swap}
+@font-face{font-family:"Ath";src:url("assets/athletics-extrabold.otf");font-weight:800;font-display:swap}
+:root{--g:#3d8a70;--gd:#2f6f59;--cream:#fbf0d9;--paper:#fffaf0;--blue:#3070c0;--pink:#ef8da8;--sun:#f7c948;--red:#b8321f;--ink:#1d1d1b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Ath",system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--g);min-height:100vh;overflow-x:hidden}
+body::before{content:"TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET TICKET";position:fixed;inset:-10% -10%;font-weight:800;font-size:96px;line-height:.95;letter-spacing:-2px;color:rgba(255,255,255,.06);word-break:break-all;transform:rotate(-8deg);pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:22px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{width:92px;transform:rotate(-4deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.top span{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cream);opacity:.9;font-weight:800}
+.stack{position:relative;margin-top:18px}
+.stack::before{content:"";position:absolute;inset:14px -10px -10px 22px;border-radius:30px;background:repeating-linear-gradient(90deg,var(--pink) 0 18px,var(--cream) 18px 36px);transform:rotate(2.4deg)}
+.card{position:relative;background:var(--paper);border-radius:30px;padding:26px 22px 22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+h1{margin:0;font-weight:800;color:var(--g);font-size:clamp(40px,12vw,64px);line-height:.95;letter-spacing:-1.5px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--blue)}
+.host{margin:10px 0 0;color:var(--pink);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:14px}
+.sticker{position:absolute;right:-6px;top:-18px;background:var(--sun);color:var(--red);font-weight:800;text-transform:uppercase;font-size:13px;line-height:1;padding:9px 12px;border-radius:12px;transform:rotate(7deg);box-shadow:0 4px 0 rgba(0,0,0,.12);animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(3deg) translateY(-2px)}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 4px}
+.fact{background:var(--cream);border-radius:16px;padding:11px 10px}
+.fact b{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.fact span{display:block;margin-top:3px;font-size:15px;line-height:1.15}
+h2{margin:26px 0 12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;font-size:24px}
+label{display:block;margin:12px 0 5px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:var(--gd)}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid #e6d9bc;border-radius:14px;background:#fff;color:var(--ink);outline:0;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--g);box-shadow:0 0 0 4px rgba(61,138,112,.18)}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.step{display:inline-flex;align-items:center;gap:0;border:2px solid #e6d9bc;border-radius:14px;overflow:hidden;background:#fff}
+.step button{width:46px;height:48px;border:0;background:var(--cream);font:inherit;font-size:24px;font-weight:800;color:var(--g);cursor:pointer}
+.step button:active{background:#f1e3c2}
+.step output{min-width:44px;text-align:center;font-size:20px;font-weight:800}
+.plus{display:grid;gap:8px;margin-top:8px}
+.plus input{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.btn{width:100%;margin-top:20px;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:19px;letter-spacing:.5px;text-transform:uppercase;color:var(--cream);background:var(--g);box-shadow:0 5px 0 var(--gd);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:var(--blue);box-shadow:0 5px 0 #245a9c}
+.msg{margin:12px 0 0;padding:11px 13px;border-radius:12px;font-size:15px;display:none}
+.msg.on{display:block}
+.msg.err{background:#fde7e2;color:var(--red)}
+.hint{font-size:14px;color:#6b6858;margin:8px 0 0;line-height:1.35}
+.badge{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:15px}
+.badge.pending{background:var(--sun);color:#6a4b00}
+.badge.accepted{background:var(--g);color:var(--cream)}
+.badge.declined{background:#ececec;color:#555}
+.hello{font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1;color:var(--g);margin:6px 0 14px;text-transform:uppercase}
+.panel{background:var(--cream);border-radius:18px;padding:14px 16px;margin-top:14px}
+.panel b{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:3px}
+.panel p{margin:0;font-size:17px;line-height:1.3}
+.panel a{color:var(--blue);font-weight:800}
+.invite{margin-top:14px;border-radius:20px;overflow:hidden;border:3px dashed var(--pink);background:#fff;transform:rotate(-1.2deg)}
+.invite img{display:block;width:100%;height:auto}
+.soon{padding:42px 20px;text-align:center;background:repeating-linear-gradient(135deg,var(--cream) 0 14px,#f6e7c5 14px 28px);color:var(--g);font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.1}
+.link{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:15px}
+.foot{margin-top:22px;text-align:center;color:var(--cream);font-size:13px;opacity:.85;letter-spacing:.4px}
+[hidden]{display:none!important}
+.fadein{animation:fi .35s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:420px){.facts{grid-template-columns:1fr}.fact{display:flex;justify-content:space-between;align-items:center}.fact span{margin:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<main>
+  <div class="top"><img src="assets/ticket-logo.png" alt="Ticket PR Agency"><span>RSVP</span></div>
+
+  <div class="stack">
+    <div class="card" id="card">
+      <div class="sticker">Not too late now</div>
+      <h1 id="title">You're <em>invited</em></h1>
+      <p class="host" id="host"></p>
+      <div class="facts">
+        <div class="fact"><b>When</b><span id="fDate"></span></div>
+        <div class="fact"><b>Time</b><span id="fTime"></span></div>
+        <div class="fact"><b>Where</b><span id="fVenue"></span></div>
+      </div>
+
+      <!-- 1. Sign up -->
+      <section id="vForm" class="fadein">
+        <h2>Save your spot</h2>
+        <form id="form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" autocomplete="name" maxlength="60" placeholder="First and last name" required>
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Your mobile" required>
+          <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label>
+          <input id="email" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com">
+          <div class="row">
+            <div><label style="margin-top:14px">Plus-ones</label></div>
+            <div class="step"><button type="button" id="minus" aria-label="Fewer plus-ones">&minus;</button><output id="count">0</output><button type="button" id="plusBtn" aria-label="More plus-ones">+</button></div>
+          </div>
+          <div class="plus" id="plusWrap"></div>
+          <input type="text" id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <div class="msg err" id="formErr" role="alert"></div>
+          <button class="btn" id="send" type="submit">Request my spot</button>
+          <p class="hint">Spots are confirmed by the Ticket PR team. Come back to this page and enter your number to see if you are in.</p>
+        </form>
+        <p class="hint" style="margin-top:18px">Already signed up? <button class="link" id="goCheck" type="button">Check my status</button></p>
+      </section>
+
+      <!-- 2. Check -->
+      <section id="vCheck" hidden>
+        <h2>Check your status</h2>
+        <label for="cphone">Phone number you signed up with</label>
+        <input id="cphone" type="tel" inputmode="tel" maxlength="20" placeholder="Your mobile">
+        <div class="msg err" id="checkErr" role="alert"></div>
+        <button class="btn alt" id="checkBtn" type="button">Check</button>
+        <p class="hint"><button class="link" id="goForm" type="button">Back to sign up</button></p>
+      </section>
+
+      <!-- 3. Status -->
+      <section id="vStatus" hidden>
+        <span class="badge" id="badge"></span>
+        <p class="hello" id="hello"></p>
+        <div id="sMsg" class="panel"></div>
+        <div id="accepted" hidden>
+          <div class="panel"><b>Where</b><p id="aWhere"></p></div>
+          <div class="panel" id="notesP" hidden><b>Good to know</b><p id="aNotes"></p></div>
+          <div class="invite" id="inviteBox"></div>
+        </div>
+        <p class="hint" style="margin-top:18px"><button class="link" id="again" type="button">Check another number</button></p>
+      </section>
+    </div>
+  </div>
+  <p class="foot">Ticket PR Agency &middot; Every ticket tells a story</p>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.TICKET_CONFIG || {};
+  var $ = function(id){return document.getElementById(id)};
+  var plusCount = 0;
+
+  $("host").textContent = C.host || "";
+  $("fDate").textContent = C.dateLine || "";
+  $("fTime").textContent = C.timeLine || "";
+  $("fVenue").textContent = C.venue || "";
+
+  function show(id){["vForm","vCheck","vStatus"].forEach(function(v){var e=$(v);e.hidden=(v!==id);if(v===id){e.classList.remove("fadein");void e.offsetWidth;e.classList.add("fadein")}})}
+  function err(id, text){var e=$(id);e.textContent=text||"";e.classList.toggle("on",!!text)}
+
+  // Phone: keep digits; the sheet matches on the last 8, so +965 and 00965 both work.
+  function digits(s){return String(s||"").replace(/\D/g,"")}
+  function key(s){var d=digits(s);return d.slice(-8)}
+
+  // ---- storage and the network -------------------------------------------
+  var DEMO = "ticket-rsvp-demo";
+  function demoLoad(){try{return JSON.parse(localStorage.getItem(DEMO)||"{}")}catch(e){return {}}}
+  function demoSave(o){try{localStorage.setItem(DEMO,JSON.stringify(o))}catch(e){}}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+  function submit(p){
+    if(!C.apiUrl){ // preview mode: nothing leaves this browser
+      return wait(500).then(function(){
+        var d=demoLoad(),k=key(p.phone);
+        if(!d[k]) d[k]={name:p.name,plusOnes:p.plusOnes.length,status:"Pending"};
+        demoSave(d);
+        return {ok:true,status:d[k].status,firstName:d[k].name.split(" ")[0],plusOnes:d[k].plusOnes,duplicate:false};
+      });
+    }
+    return fetch(C.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()});
+  }
+  function lookup(phone){
+    if(!C.apiUrl){
+      return wait(350).then(function(){
+        var d=demoLoad(),k=key(phone),g=d[k];
+        if(location.search.indexOf("demo=")>-1&&g){g.status=decodeURIComponent((location.search.split("demo=")[1]||"").split("&")[0])||g.status}
+        return g?{ok:true,found:true,status:g.status,firstName:g.name.split(" ")[0],plusOnes:g.plusOnes}:{ok:true,found:false};
+      });
+    }
+    return fetch(C.apiUrl+"?action=status&phone="+encodeURIComponent(digits(phone))).then(function(r){return r.json()});
+  }
+
+  // ---- plus-ones -----------------------------------------------------------
+  function drawPlus(){
+    var w=$("plusWrap"),have=w.children.length;
+    while(have<plusCount){var i=document.createElement("input");i.maxLength=60;i.placeholder="Plus-one "+(have+1)+" name";i.setAttribute("aria-label","Plus-one "+(have+1)+" name");w.appendChild(i);have++}
+    while(have>plusCount){w.removeChild(w.lastChild);have--}
+    $("count").textContent=plusCount;
+    $("minus").disabled=plusCount<=0;
+    $("plusBtn").disabled=plusCount>=(C.maxPlusOnes||3);
+  }
+  $("minus").onclick=function(){if(plusCount>0){plusCount--;drawPlus()}};
+  $("plusBtn").onclick=function(){if(plusCount<(C.maxPlusOnes||3)){plusCount++;drawPlus()}};
+
+  // ---- views ---------------------------------------------------------------
+  function render(res, who){
+    var s=(res.status||"Pending").toLowerCase();
+    var first=res.firstName||who||"";
+    $("badge").className="badge "+s;
+    $("badge").textContent=s==="accepted"?"You're in":s==="declined"?"Not this time":"Pending";
+    var extra=res.plusOnes>0?" (and "+res.plusOnes+" plus-one"+(res.plusOnes>1?"s":"")+")":"";
+    $("accepted").hidden=true;
+    if(s==="accepted"){
+      $("hello").textContent="See you there, "+first;
+      $("sMsg").innerHTML="<b>Your spot</b><p>"+esc(first)+extra+" is confirmed for "+esc(C.dateLine||"")+", "+esc(C.timeLine||"")+".</p>";
+      $("aWhere").innerHTML=esc(C.venue||"")+(C.address?"<br>"+esc(C.address):"")+(C.mapUrl?'<br><a href="'+esc(C.mapUrl)+'" target="_blank" rel="noopener">Open in Maps</a>':"");
+      if(C.notes){$("aNotes").textContent=C.notes;$("notesP").hidden=false}else{$("notesP").hidden=true}
+      var box=$("inviteBox");box.innerHTML="";
+      var img=new Image();img.alt="Your invite";
+      img.onload=function(){box.appendChild(img)};
+      img.onerror=function(){box.innerHTML='<div class="soon">Your invite<br>is on its way</div>'};
+      img.src=C.inviteImage||"invite.jpg";
+      $("accepted").hidden=false;
+    }else if(s==="declined"){
+      $("hello").textContent="Thank you, "+first;
+      $("sMsg").innerHTML="<b>Update</b><p>We could not fit you in this time. Thank you for your interest, and we hope to see you at the next one.</p>";
+    }else{
+      $("hello").textContent="Thank you, "+first;
+      $("sMsg").innerHTML="<b>Where things stand</b><p>Your request is in"+esc(extra)+". The Ticket PR team confirms spots by hand. Come back to this page and enter your number to check.</p>";
+    }
+    show("vStatus");window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+  function busy(btn,on,label){btn.disabled=on;btn.textContent=on?"One moment...":label}
+
+  $("form").addEventListener("submit",function(ev){
+    ev.preventDefault();err("formErr","");
+    var name=$("name").value.trim(),phone=$("phone").value.trim();
+    if(name.length<2){err("formErr","Please add your name.");return}
+    if(digits(phone).length<7){err("formErr","Please add a phone number we can match you with.");return}
+    var email=$("email").value.trim();
+    if(email&&!/^\S+@\S+\.\S+$/.test(email)){err("formErr","That email does not look right. You can also leave it empty.");return}
+    var plus=[].slice.call($("plusWrap").children).map(function(i){return i.value.trim()});
+    for(var i=0;i<plus.length;i++){if(plus[i].length<2){err("formErr","Please add a name for plus-one "+(i+1)+", or lower the number.");return}}
+    var btn=$("send");busy(btn,true);
+    submit({name:name,phone:digits(phone),email:email,plusOnes:plus,website:$("site").value}).then(function(res){
+      busy(btn,false,"Request my spot");
+      if(!res||!res.ok){err("formErr",(res&&res.message)||"We could not save that just now. Nothing is wrong on your side. Please try again in a minute.");return}
+      try{localStorage.setItem("ticket-rsvp-phone",digits(phone))}catch(e){}
+      render(res,name.split(" ")[0]);
+    }).catch(function(){busy(btn,false,"Request my spot");err("formErr","We could not reach the server. Nothing is wrong on your side. Please check your connection and try again.")});
+  });
+
+  function doCheck(phone,btn){
+    err("checkErr","");
+    if(digits(phone).length<7){err("checkErr","Please enter the number you signed up with.");return Promise.resolve()}
+    if(btn)busy(btn,true);
+    return lookup(phone).then(function(res){
+      if(btn)busy(btn,false,"Check");
+      if(!res||!res.ok){err("checkErr",(res&&res.message)||"We could not check just now. Please try again in a minute.");return}
+      if(!res.found){err("checkErr","We could not find that number. Check it is the one you signed up with, or sign up first.");return}
+      try{localStorage.setItem("ticket-rsvp-phone",digits(phone))}catch(e){}
+      render(res);
+    }).catch(function(){if(btn)busy(btn,false,"Check");err("checkErr","We could not reach the server. Please check your connection and try again.")});
+  }
+  $("checkBtn").onclick=function(){doCheck($("cphone").value,$("checkBtn"))};
+  $("cphone").addEventListener("keydown",function(e){if(e.key==="Enter")doCheck($("cphone").value,$("checkBtn"))});
+  $("goCheck").onclick=function(){show("vCheck");$("cphone").focus()};
+  $("goForm").onclick=function(){show("vForm")};
+  $("again").onclick=function(){$("cphone").value="";err("checkErr","");show("vCheck");$("cphone").focus()};
+
+  // A returning guest on the same phone goes straight to their status.
+  var saved="";try{saved=localStorage.getItem("ticket-rsvp-phone")||""}catch(e){}
+  if(saved){doCheck(saved,null)}
+  drawPlus();
+})();
+</script>
+</body></html>
