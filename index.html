@@ -5,6 +5,8 @@
 <title>REALbrwLOVE | RSVP</title>
 <meta name="description" content="RSVP for REALbrwLOVE, Dec 12, Jon, Gulf Road. Curated by Ticket.">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#161212">
 <link rel="icon" href="assets/ig-logo.png">
 <style>
@@ -163,6 +165,8 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
 <script src="config.js"></script>
 <script>
 (function(){
+  // Do not let another site frame this page (clickjacking); local preview is left alone.
+  try{if(window.top!==window.self&&/ticketpr\.co$/.test(location.hostname)){document.documentElement.style.display="none";window.top.location=window.self.location}}catch(e){}
   var C = window.TICKET_CONFIG || {};
   var $ = function(id){return document.getElementById(id)};
   var plusCount = 0;
@@ -209,7 +213,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     if(!C.apiUrl){
       return wait(350).then(function(){var g=demoLoad()[key(phone)];return g&&token==="demo"?demoStatus(g):{ok:true,found:false,needsCode:true}});
     }
-    return fetch(C.apiUrl+"?action=status&phone="+encodeURIComponent(digits(phone))+"&token="+encodeURIComponent(token||"")).then(function(r){return r.json()});
+    return post({action:"status",phone:digits(phone),token:token||""});
   }
   function sendCode(phone){
     if(!C.apiUrl){return wait(500).then(function(){return {ok:true,sent:true,demo:true}})}
