@@ -40,8 +40,11 @@ input:focus{background:#fff;box-shadow:0 0 0 4px rgba(59,7,9,.16)}
 .step button:active{background:rgba(59,7,9,.12)}
 .step button:disabled{opacity:.3;cursor:default}
 .step output{min-width:42px;text-align:center;font-size:20px;font-weight:800}
-.plus{display:grid;gap:8px;margin-top:8px}
-.plus input{animation:pop .22s ease-out}
+.plus{display:grid;gap:8px;margin-top:18px}
+.plus:empty{margin:0}
+.prow{display:grid;grid-template-columns:1fr 50px;gap:8px;animation:pop .22s ease-out}
+.prow .x{border:2px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);font-size:24px;font-weight:800;cursor:pointer}
+.btn.add{margin-top:14px}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
 .btn{width:100%;margin-top:20px;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:18px;letter-spacing:.8px;text-transform:uppercase;color:var(--cream);background:var(--ink);cursor:pointer;transition:transform .08s,opacity .15s}
 .btn:active{transform:scale(.985)}
@@ -112,11 +115,8 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
         <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Your mobile" required>
         <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label>
         <input id="email" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com">
-        <div class="row">
-          <div><label>Plus-ones</label><small>Up to 3</small></div>
-          <div class="step"><button type="button" id="minus" aria-label="Fewer plus-ones">&minus;</button><output id="count">0</output><button type="button" id="plusBtn" aria-label="More plus-ones">+</button></div>
-        </div>
         <div class="plus" id="plusWrap"></div>
+        <button type="button" class="btn alt add" id="addBtn">+ Add your crw</button>
         <input type="text" id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="msg" id="formErr" role="alert"></div>
         <button class="btn" id="send" type="submit">Request my spot</button>
@@ -198,16 +198,23 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
   }
 
   // ---- plus-ones -----------------------------------------------------------
-  function drawPlus(){
-    var w=$("plusWrap"),have=w.children.length;
-    while(have<plusCount){var i=document.createElement("input");i.maxLength=60;i.placeholder="Plus-one "+(have+1)+" name";i.setAttribute("aria-label","Plus-one "+(have+1)+" name");w.appendChild(i);have++}
-    while(have>plusCount){w.removeChild(w.lastChild);have--}
-    $("count").textContent=plusCount;
-    $("minus").disabled=plusCount<=0;
-    $("plusBtn").disabled=plusCount>=(C.maxPlusOnes||3);
+  // One name field per person added, each with its own remove button.
+  function renumber(){
+    var rows=$("plusWrap").children;
+    for(var n=0;n<rows.length;n++){var inp=rows[n].querySelector("input");inp.placeholder="Name of your crw "+(n+1);inp.setAttribute("aria-label","Name of your crw "+(n+1))}
+    $("addBtn").hidden=rows.length>=(C.maxPlusOnes||3);
+    $("addBtn").textContent=rows.length?"+ Add another":"+ Add your crw";
   }
-  $("minus").onclick=function(){if(plusCount>0){plusCount--;drawPlus()}};
-  $("plusBtn").onclick=function(){if(plusCount<(C.maxPlusOnes||3)){plusCount++;drawPlus()}};
+  function addRow(){
+    var w=$("plusWrap");if(w.children.length>=(C.maxPlusOnes||3))return;
+    var row=document.createElement("div");row.className="prow";
+    var inp=document.createElement("input");inp.maxLength=60;
+    var x=document.createElement("button");x.type="button";x.className="x";x.setAttribute("aria-label","Remove");x.innerHTML="&times;";
+    x.onclick=function(){w.removeChild(row);renumber()};
+    row.appendChild(inp);row.appendChild(x);w.appendChild(row);renumber();inp.focus();
+  }
+  $("addBtn").onclick=addRow;
+  function drawPlus(){renumber()}
 
   // ---- views ---------------------------------------------------------------
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -248,8 +255,8 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     if(digits(phone).length<7){err("formErr","Please add a phone number we can match you with.");return}
     var email=$("email").value.trim();
     if(email&&!/^\S+@\S+\.\S+$/.test(email)){err("formErr","That email does not look right. You can also leave it empty.");return}
-    var plus=[].slice.call($("plusWrap").children).map(function(i){return i.value.trim()});
-    for(var i=0;i<plus.length;i++){if(plus[i].length<2){err("formErr","Please add a name for plus-one "+(i+1)+", or lower the number.");return}}
+    var plus=[].slice.call($("plusWrap").querySelectorAll("input")).map(function(i){return i.value.trim()});
+    for(var i=0;i<plus.length;i++){if(plus[i].length<2){err("formErr","Please add a name for your crw member "+(i+1)+", or remove that row.");return}}
     var btn=$("send");busy(btn,true);
     submit({name:name,phone:digits(phone),email:email,plusOnes:plus,website:$("site").value}).then(function(res){
       busy(btn,false,"Request my spot");
