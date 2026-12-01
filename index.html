@@ -158,14 +158,14 @@ label{font-size:12px}
         <input id="name" autocomplete="name" maxlength="60" placeholder="First and last name" required>
         <label for="phone">Phone number</label>
         <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Your mobile" required>
-        <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label>
-        <input id="email" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com">
+        <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:500">(we send your ticket here)</span></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="you@example.com" required>
         <div class="plus" id="plusWrap"></div>
         <button type="button" class="btn alt add" id="addBtn">+ Add your crw</button>
         <input type="text" id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <div class="msg" id="formErr" role="alert"></div>
         <button class="btn" id="send" type="submit">Request my spot</button>
-        <p class="hint">The team confirms every spot by hand. Come back to this page later to see if you are in.</p>
+        <p class="hint">The Ticket team approves every spot by hand. When you are approved we email your ticket, and you can always see it here.</p>
       </form>
       <p class="hint" style="margin-top:18px">Already signed up? <button class="link" id="goCheck" type="button">Check my status</button></p>
     </section>
@@ -313,7 +313,7 @@ label{font-size:12px}
     $("accepted").hidden=true;
     if(s==="accepted"){
       $("hello").textContent="See you there, "+first;
-      $("sMsg").innerHTML="<b>Your spot</b><p>"+esc(C.fullDate||C.dateLine||"")+", "+esc(C.timeLine||"")+". Show your ticket at the door.</p>";
+      $("sMsg").innerHTML="<b>Your spot</b><p>"+esc(C.fullDate||C.dateLine||"")+", "+esc(C.timeLine||"")+". Show your ticket at the door. A copy is on its way to your email.</p>";
       var who=res.name||first;
       $("tix").innerHTML='<div class="top"><span>Ticket</span><span>'+esc(C.dateLine||"")+'</span></div>'
         +'<div class="adm">Admit '+(n+1)+'</div>'
@@ -343,7 +343,7 @@ label{font-size:12px}
     if(name.length<2){err("formErr","Please add your name.");return}
     if(digits(phone).length<7){err("formErr","Please add a phone number we can match you with.");return}
     var email=$("email").value.trim();
-    if(email&&!/^\S+@\S+\.\S+$/.test(email)){err("formErr","That email does not look right. You can also leave it empty.");return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){err("formErr","Please add your email. We send your ticket there.");return}
     var plus=[].slice.call($("plusWrap").querySelectorAll("input")).map(function(i){return i.value.trim()});
     for(var i=0;i<plus.length;i++){if(plus[i].length<2){err("formErr","Please add a name for your crw member "+(i+1)+", or remove that row.");return}}
     var btn=$("send");busy(btn,true);
@@ -406,6 +406,13 @@ label{font-size:12px}
     else if(dm!=="signup"){render({ok:true,found:true,status:dm,firstName:"Sara",name:"Sara Al-Rashid",plusOnes:2,plusNames:["Noor K","Dana M"],code:dm==="Accepted"?"4821":""},"Sara");window.scrollTo(0,0)}
     }
   // A returning guest on a phone that already proved the number goes straight to their status.
+  // The link in the ticket email carries #t=token&p=phone: it signs this phone in, then the address is cleaned.
+  (function(){
+    var h=location.hash.replace(/^#/,"");if(h.indexOf("t=")<0)return;
+    var q={};h.split("&").forEach(function(x){var i=x.indexOf("=");if(i>0)q[x.slice(0,i)]=x.slice(i+1)});
+    if(q.t&&q.p&&/^[0-9a-f]{20,64}$/i.test(q.t)&&/^\d{7,15}$/.test(q.p))saveSession(q.p,q.t);
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  })();
   var sess=loadSession();
   if(!dm&&sess&&sess.phone&&sess.token){
     lookup(sess.phone,sess.token).then(function(res){
