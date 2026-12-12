@@ -164,9 +164,10 @@ footer img{width:52px;height:auto}
 
   function chart(){
     var from = Date.UTC(2026,11,12,15,0)/1000, to = Date.UTC(2026,11,12,20,0)/1000; /* 6 PM to 11 PM Kuwait */
-    var h = state.history, max = Math.max(100, Math.ceil(state.inside*1.2/100)*100), W = 1000, H = 190, now = Math.min(to, Math.max(from, time()));
+    var h = state.history, max = Math.max(100, Math.ceil(state.inside*1.2/100)*100), W = $("chart").clientWidth || 1000, H = 190, now = Math.min(to, Math.max(from, time()));
     var X = function(t){return (Math.min(to,Math.max(from,t))-from)/(to-from)*W}, Y = function(v){return H - v/max*H};
     var out = "";
+    $("chart").setAttribute("viewBox","0 0 "+W+" 220");
     for(var g=1;g<=4;g++){ var v = Math.round(max*g/4); out += '<line x1="0" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#3b0709" stroke-opacity=".18" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>'; }
     for(var i=0;i<=5;i++) out += '<text x="'+(i*W/5)+'" y="'+(H+24)+'" text-anchor="'+(i===0?"start":i===5?"end":"middle")+'">'+(6+i)+' PM</text>';
     var d = "M0 "+H, lv = 0, started = false;
@@ -174,7 +175,7 @@ footer img{width:52px;height:auto}
     if(started){
       d += " L"+X(now)+" "+Y(lv);
       out += '<path d="'+d+' L'+X(now)+' '+H+' Z" fill="#ec6c74"/><path d="'+d+'" fill="none" stroke="#3b0709" stroke-width="3" vector-effect="non-scaling-stroke"/>';
-    } else out += '<text x="500" y="100" text-anchor="middle">The line starts with the first guest.</text>';
+    } else out += '<text x="'+W/2+'" y="100" text-anchor="middle">The line starts with the first guest.</text>';
     out += '<line x1="0" x2="'+W+'" y1="'+H+'" y2="'+H+'" stroke="#3b0709" stroke-width="2" vector-effect="non-scaling-stroke"/>';
     $("chart").innerHTML = out;
   }
@@ -218,7 +219,7 @@ footer img{width:52px;height:auto}
       .then(function(){ setTimeout(poll, document.hidden ? 30000 : 9000); });
   }
 
-  addEventListener("resize", wall);
+  addEventListener("resize", function(){ wall(); chart(); });
   digits(0); chart(); poll();
 })();
 </script>
