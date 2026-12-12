@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#161212">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>REALbrwLOVE findings</title>
+<style>
+@font-face{font-family:Rengo;src:url(../assets/fonts/rengo.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Rengo;src:url(../assets/fonts/rengo-bold.woff2) format("woff2");font-weight:700 900}
+:root{--night:#161212;--paper:#dccabc;--ink:#3b0709;--pink:#ec6c74;--cream:#efe3d6}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--night);color:var(--ink);font-family:Rengo,"Helvetica Neue",Arial,sans-serif;padding:clamp(10px,2vw,28px);-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--cream)}
+h1{font-size:clamp(24px,3.4vw,40px);font-weight:900}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools span,button{font:900 12px Rengo,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:99px;padding:10px 16px;border:1.5px solid #4a3c3a;color:var(--cream);background:transparent}
+button{cursor:pointer;background:var(--pink);border-color:var(--pink);color:var(--ink)}
+section{background:var(--paper);border-radius:22px;padding:22px 24px;min-width:0}
+h2{font-size:13px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+.hero{background:var(--pink);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.hero b{display:block;font-size:clamp(44px,8vw,96px);font-weight:900;line-height:1.05}
+.hero span{font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.bar{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:12px;margin:10px 0;font-weight:900;font-size:14px}
+.track{height:24px;border-radius:99px;background:rgba(59,7,9,.1);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .8s}
+.track i.pink{background:var(--pink)}
+.val{text-align:right;font-size:13px}
+.val em{font-style:normal;font-size:20px;margin-right:6px}
+ul.finds{list-style:none;display:grid;gap:10px}
+@media(min-width:700px){ul.finds{grid-template-columns:1fr 1fr}}
+ul.finds li{background:var(--cream);border-radius:14px;padding:14px 16px;font-weight:900;font-size:19px;line-height:1.3}
+.wall{columns:2 260px;column-gap:12px}
+.note{break-inside:avoid;background:var(--cream);border-radius:14px;padding:14px;margin-bottom:12px;font-size:16px;line-height:1.4}
+.note small{display:block;margin-top:8px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.log{overflow:auto;max-height:440px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(59,7,9,.18)}
+th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;position:sticky;top:0;background:var(--paper)}
+td.long{white-space:normal;min-width:220px}
+#search{width:100%;margin-bottom:14px;border:2px solid var(--ink);border-radius:12px;background:var(--cream);font:400 15px Rengo,sans-serif;padding:11px;color:var(--ink)}
+.empty{font-weight:800;opacity:.7}
+#gate{position:fixed;inset:0;background:var(--night);color:var(--cream);display:none;place-items:center;text-align:center;padding:30px;font-weight:800;font-size:20px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{padding:0}
+  main{display:block;max-width:none}
+  header .tools,.logbox,#search{display:none}
+  header{padding:24px 32px 8px}
+  section{border-radius:0;margin:0 24px 16px;border-radius:18px;break-inside:avoid}
+  .page{break-before:page;margin-top:24px}
+  .wall{columns:3}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="wide">
+    <h1>REALbrwLOVE findings</h1>
+    <div class="tools"><span id="when">Connecting</span><button id="csv" type="button">Download answers</button><button id="print" type="button">Save as slides (PDF)</button></div>
+  </header>
+  <section class="hero wide">
+    <div><b id="n">0</b><span>Answers</span></div>
+    <div><b id="rate">0%</b><span>Of <i id="sent">0</i> invited</span></div>
+    <div><b id="star">0%</b><span>Gold stars</span></div>
+  </section>
+  <section class="wide"><h2>Headlines</h2><ul class="finds" id="finds"></ul></section>
+  <section class="wide page"><h2>Scores out of 5 (a gold star counts as 5)</h2><div id="scores"></div></section>
+  <section class="page"><h2>The timing, 7 to 11 PM</h2><div id="timing"></div></section>
+  <section><h2>Age</h2><div id="age"></div></section>
+  <section class="wide page"><h2>In their words</h2><input id="search" type="search" placeholder="Search the comments" aria-label="Search the comments"><div class="wall" id="wall"></div></section>
+  <section class="wide logbox"><h2>Every answer, newest first</h2><div class="log"><table id="log"></table></div></section>
+</main>
+<div id="gate"></div>
+<script src="../config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){return document.getElementById(id)};
+  var key = (location.hash.match(/k=([\w-]+)/)||[])[1], demo = /[?&]demo/.test(location.search);
+  var F = ["desserts","drinks","service","staff","music","crowd","parking","timing","age","note"];
+  var NAMES = {desserts:"Desserts",drinks:"Drinks",service:"Service",staff:"Staff",music:"Music",crowd:"Crowd",parking:"Parking"};
+  var data = {sent:0, rows:[]};
+  function gate(t){ $("gate").textContent = t; $("gate").style.display = "grid"; }
+  if(!key && !demo){ gate("This page needs its private link."); return; }
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+  function bar(box, label, width, big, small, pink){
+    var row = el("div","bar"), t = el("div","track"), i = el("i", pink ? "pink" : ""), v = el("div","val"), em = el("em","",big);
+    i.style.width = width + "%"; t.appendChild(i); v.appendChild(em); v.appendChild(document.createTextNode(small));
+    row.appendChild(el("div","",label)); row.appendChild(t); row.appendChild(v); box.appendChild(row);
+  }
+  function answers(){ return data.rows.map(function(r){ var o = {when:r[0]}; F.forEach(function(f,i){ o[f] = String(r[i+1] === undefined ? "" : r[i+1]); }); return o; }); }
+  function tally(list, field, order){
+    var c = {}; order.forEach(function(k){ c[k] = 0; });
+    list.forEach(function(a){ if(a[field] in c) c[a[field]]++; });
+    return c;
+  }
+
+  function render(){
+    var list = answers(), n = list.length, stars = 0, rated = 0, scores = [];
+    Object.keys(NAMES).forEach(function(f){
+      var sum = 0, c = 0, s = 0;
+      list.forEach(function(a){ var v = a[f] === "star" ? 5 : Number(a[f]); if(v >= 1 && v <= 5){ sum += v; c++; if(a[f] === "star") s++; } });
+      if(f !== "parking"){ stars += s; rated += c; }
+      scores.push({f:f, avg: c ? sum/c : 0, n:c, star: c ? Math.round(s/c*100) : 0});
+    });
+    $("n").textContent = n; $("sent").textContent = data.sent;
+    $("rate").textContent = (data.sent ? Math.round(n/data.sent*100) : 0) + "%";
+    $("star").textContent = (rated ? Math.round(stars/rated*100) : 0) + "%";
+
+    var box = $("scores"); box.textContent = "";
+    scores.slice().sort(function(a,b){return b.avg-a.avg}).forEach(function(s){
+      bar(box, NAMES[s.f], s.avg/5*100, s.n ? s.avg.toFixed(1) : "–", s.f === "parking" ? "" : s.star + "% ⭐");
+    });
+
+    function chart(id, field, order){
+      var c = tally(list, field, order), total = order.reduce(function(t,k){return t+c[k]},0), top = Math.max.apply(null, order.map(function(k){return c[k]})), box = $(id);
+      box.textContent = "";
+      order.forEach(function(k){ bar(box, k, total ? c[k]/total*100 : 0, (total ? Math.round(c[k]/total*100) : 0) + "%", c[k] + "", c[k] === top && top > 0); });
+      return order.filter(function(k){return c[k] === top && top > 0})[0];
+    }
+    var timing = chart("timing","timing",["Too early","Just right","Too late","Too short"]);
+    var age = chart("age","age",["18-20","20-22","22-24","24-26","26-30","30+"]);
+
+    var finds = $("finds"); finds.textContent = "";
+    var ranked = scores.filter(function(s){return s.n}).sort(function(a,b){return b.avg-a.avg});
+    if(!n) finds.appendChild(el("li","","Waiting for the first answer."));
+    else {
+      if(ranked.length){
+        finds.appendChild(el("li","", "Best loved: " + NAMES[ranked[0].f] + " at " + ranked[0].avg.toFixed(1) + " out of 5"));
+        var low = ranked[ranked.length-1];
+        finds.appendChild(el("li","", "Most to improve: " + NAMES[low.f] + " at " + low.avg.toFixed(1) + " out of 5"));
+      }
+      if(timing) finds.appendChild(el("li","", "Most said the timing was: " + timing.toLowerCase()));
+      if(age) finds.appendChild(el("li","", "Biggest age group: " + age));
+    }
+    wall(list);
+
+    var t = $("log"); t.textContent = "";
+    var head = el("tr"); ["#","When"].concat(F.map(function(f){return NAMES[f] || f})).forEach(function(h){ head.appendChild(el("th","",h)); }); t.appendChild(head);
+    for(var i=n-1;i>=0;i--){
+      var tr = el("tr"); tr.appendChild(el("td","",i+1)); tr.appendChild(el("td","",list[i].when));
+      F.forEach(function(f){ tr.appendChild(el("td", f === "note" ? "long" : "", list[i][f] === "star" ? "⭐" : list[i][f])); });
+      t.appendChild(tr);
+    }
+  }
+  function wall(list){
+    var q = $("search").value.trim().toLowerCase(), box = $("wall"); box.textContent = "";
+    for(var i=list.length-1;i>=0;i--){
+      var a = list[i]; if(!a.note || (q && a.note.toLowerCase().indexOf(q) < 0)) continue;
+      var d = el("div","note",a.note); d.appendChild(el("small","","Answer " + (i+1) + (a.age ? " · " + a.age : ""))); box.appendChild(d);
+    }
+    if(!box.firstChild) box.appendChild(el("p","empty", q ? "No comment matches." : "No comments yet."));
+  }
+  $("search").addEventListener("input", function(){ wall(answers()); });
+  $("print").addEventListener("click", function(){ window.print(); });
+  $("csv").addEventListener("click", function(){
+    function cell(v){ v = String(v); if(/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; }
+    var lines = [["answer","when"].concat(F).map(cell).join(",")].concat(data.rows.map(function(r,i){ return [i+1].concat(r).map(cell).join(","); }));
+    var a = el("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], {type:"text/csv"})); a.download = "realbrwlove-answers.csv"; a.click();
+  });
+
+  function stamp(){ $("when").textContent = "Live " + new Date().toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kuwait"}); }
+  function poll(){
+    if(demo){
+      var pick = function(a){return a[Math.floor(Math.pow(Math.random(),.6)*a.length)]};
+      var score = ["2","3","4","5","star"], notes = ["The tiramisu was unreal","Parking was a mission","Music was so good","Loved the crowd, do it again","Queue at the drinks bar","Best night in a while"];
+      for(var i=0;i<86;i++) data.rows.push(["13 Dec 2026, 2:" + String(10+i%50) + " PM", pick(score), pick(score), pick(score), pick(score), pick(score), pick(score), pick(["1","2","3","4","No car"]), pick(["Too late","Too early","Too short","Just right"]), pick(["18-20","30+","20-22","26-30","24-26","22-24"]), i%7 ? "" : notes[(i/7)%6]]);
+      data.sent = 310; render(); stamp(); return;
+    }
+    fetch((window.TICKET_CONFIG||{}).apiUrl + "?results=" + encodeURIComponent(key), {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+      if(!d.results) return gate("That link is not valid any more.");
+      var changed = d.rows.length !== data.rows.length || d.sent !== data.sent; data = d; stamp();
+      if(changed || !$("finds").firstChild) render();
+    }).catch(function(){ $("when").textContent = "Reconnecting"; }).then(function(){ setTimeout(poll, 20000); });
+  }
+  render(); poll();
+})();
+</script>
+</body>
+</html>
